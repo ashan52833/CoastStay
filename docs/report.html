@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Villa Nila — Project Report</title>
+<style>
+@page { size: A4; margin: 11mm 11mm 10mm; }
+@page:first { margin: 0; }
+*{ box-sizing:border-box; }
+body{ font-family:"DejaVu Sans",sans-serif; font-size:7.4pt; line-height:1.42; color:#26312C; margin:0; }
+h1,h2,h3{ font-family:"DejaVu Serif",Georgia,serif; font-weight:400; margin:0; }
+h2{ font-size:11.5pt; margin:7pt 0 3.5pt; letter-spacing:-.01em; border-bottom:1px solid #DCD1BF; padding-bottom:1.5pt; }
+h3{ font-size:8.4pt; margin:5pt 0 2pt; }
+p{ margin:0 0 3.4pt; }
+ul{ margin:0 0 4pt; padding-left:11pt; }
+li{ margin-bottom:1.1pt; }
+code{ font-family:"DejaVu Sans Mono",monospace; font-size:6.7pt; background:#F1EBE0; padding:.3pt 1.8pt; border-radius:1.5pt; }
+.small{ font-size:6.5pt; color:#6E7A72; }
+.accent{ color:#B45B34; }
+
+/* cover */
+.cover{ height:297mm; position:relative; overflow:hidden; page-break-after:always; }
+.cover img.bg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.cover .veil{ position:absolute; inset:0; background:linear-gradient(165deg,rgba(10,22,18,.66),rgba(10,22,18,.42) 45%,rgba(10,22,18,.93)); }
+.cover .inner{ position:absolute; inset:0; padding:26mm 20mm 20mm; color:#FBF7F0; display:flex; flex-direction:column; justify-content:center; }
+.kicker{ font-size:7pt; letter-spacing:3.2pt; text-transform:uppercase; color:#F2C9A8; }
+.cover h1{ font-size:31pt; line-height:1.08; margin-top:9mm; letter-spacing:-.02em; }
+.cover h1 em{ font-style:italic; color:#F2C9A8; }
+.cover .sub{ margin-top:7mm; font-size:10.4pt; color:rgba(251,247,240,.84); max-width:104mm; line-height:1.55; }
+.cover .facts{ margin-top:11mm; display:flex; gap:9mm; font-size:7.4pt; color:rgba(251,247,240,.75); }
+.cover .facts span{ display:block; color:#F2C9A8; letter-spacing:1.6pt; text-transform:uppercase; font-size:6pt; margin-bottom:1.5pt; }
+.cover .meta{ margin-top:14mm; border-top:1px solid rgba(251,247,240,.3); padding-top:4mm;
+  display:grid; grid-template-columns:1fr 1fr 1fr; gap:7mm; font-size:7.4pt; color:rgba(251,247,240,.85); }
+.cover .meta span{ display:block; color:rgba(251,247,240,.5); letter-spacing:1.6pt; text-transform:uppercase; font-size:5.8pt; margin-bottom:1.5pt; }
+
+/* figures */
+.grid2{ display:grid; grid-template-columns:1fr 1fr; gap:2.6mm; margin:2.5mm 0 0; }
+.grid3{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:2.4mm; margin:2.5mm 0 0; }
+figure{ margin:0; }
+figure img{ width:100%; display:block; border:1px solid #E0D6C4; border-radius:1.4mm; }
+figcaption{ font-size:5.9pt; color:#6E7A72; line-height:1.34; margin-top:1.1pt; }
+figcaption b{ color:#26312C; font-weight:bold; }
+.phones{ display:grid; grid-template-columns:26mm 26mm; gap:4mm; justify-content:center; margin:2mm 0 0; }
+.phones img{ width:100%; display:block; border:1px solid #E0D6C4; border-radius:1.6mm; }
+
+/* tables */
+table{ width:100%; border-collapse:collapse; font-size:6.8pt; margin:1.5pt 0 4pt; }
+th{ text-align:left; background:#F4EDE2; padding:2.4pt 3.4pt; font-size:6pt; letter-spacing:.8pt;
+    text-transform:uppercase; color:#6E7A72; border-bottom:1px solid #DCD1BF; }
+td{ padding:2.1pt 3.4pt; border-bottom:1px solid #EFE7D9; vertical-align:top; }
+td.k{ font-weight:bold; }
+.er{ background:#FBF7F0; border:1px solid #E8DFD0; border-radius:1.8mm; padding:2.6mm; }
+.er table{ margin:0; }
+.er th{ background:#14201C; color:#FBF7F0; border:0; font-size:6pt; }
+.er td{ font-size:6.4pt; padding:1.5pt 3.4pt; }
+.pk{ color:#B45B34; font-weight:bold; }
+.fk{ color:#5F7357; font-weight:bold; }
+.join{ text-align:center; font-size:6.4pt; color:#6E7A72; margin:1.2mm 0; }
+
+.callout{ background:#F4EDE2; border-left:2.2pt solid #B45B34; padding:2mm 3.4mm; border-radius:0 1.5mm 1.5mm 0; margin:3pt 0 4.5pt; }
+.callout p{ margin:0; }
+.foot{ margin-top:3.5mm; border-top:1px solid #DCD1BF; padding-top:2.4mm; font-size:6.2pt; color:#8A9489; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="cover">
+  <img class="bg" src="../assets/img/hero.jpg" alt="">
+  <div class="veil"></div>
+  <div class="inner">
+    <div class="kicker">Web Application Project Report</div>
+    <h1>Villa Nila<br><em>Coastal Villa &amp; Room Booking System</em></h1>
+    <p class="sub">A dynamic, responsive booking platform for a six-room villa on Sri Lanka's
+       south coast — HTML5, CSS3, JavaScript, PHP and MySQL.</p>
+    <div class="facts">
+      <div><span>Front end</span>Hand-written CSS design system<br>Progressive-enhancement JS</div>
+      <div><span>Back end</span>PHP 8.4 · PDO prepared statements<br>Session auth · CSRF</div>
+      <div><span>Database</span>MySQL / MariaDB 11.8<br>5 tables · FK constraints</div>
+    </div>
+    <div class="meta">
+      <div><span>Deliverables</span>Source code · <code style="background:none;color:#F2C9A8">db_structure.sql</code><br>README.md · this report</div>
+      <div><span>Demo accounts</span>admin@villanila.lk / Admin@123<br>nimal@example.com / Guest@123</div>
+      <div><span>Tested on</span>PHP 8.4.27 · MariaDB 11.8.6<br>Chrome · Firefox · Safari</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 1. INTRO ============ -->
+<h2>1. Introduction and objectives</h2>
+<p>Sri Lanka's southern coast draws a steady stream of visitors, yet many small villa owners still
+run their rooms on paper, a phone's notes app or a spreadsheet nobody else can read. The result is
+predictable: double bookings, unanswered enquiries and no reliable record of who is arriving when.
+<strong>Villa Nila</strong> is a fictional six-room property in Mirissa used as the vehicle for this
+project — a plausible case of a family-run house that needs a simple web presence, an honest
+availability check and a booking record the administrator can trust.</p>
+<div class="grid2" style="grid-template-columns:1.25fr 1fr">
+  <div>
+    <h3 style="margin-top:0">Objectives</h3>
+    <ul>
+      <li><b>Public site</b> — present the villa, list rooms with prices and facilities, and search
+          genuine availability by date and party size.</li>
+      <li><b>Booking workflow</b> — registered guests submit requests, track status
+          (Pending → Confirmed / Cancelled) and cancel while still pending.</li>
+      <li><b>Administration</b> — create, edit, deactivate and delete rooms; confirm or cancel
+          reservations; monitor occupancy and revenue.</li>
+      <li><b>Correctness</b> — prevent overlapping reservations, validate on both client and server,
+          and never trust a price that arrived from the browser.</li>
+      <li><b>Craft</b> — an interface that is genuinely pleasant on a phone, built without a CSS framework.</li>
+    </ul>
+  </div>
+  <div>
+    <h3 style="margin-top:0">At a glance</h3>
+    <table>
+      <tr><td class="k">Pages</td><td>9 public + 5 admin</td></tr>
+      <tr><td class="k">Tables</td><td>users, rooms, bookings, reviews, villa_info</td></tr>
+      <tr><td class="k">Auth</td><td>password_hash / verify, session regeneration, role-based access</td></tr>
+      <tr><td class="k">Security</td><td>PDO prepared statements, CSRF tokens, ownership scoping, output escaping</td></tr>
+      <tr><td class="k">Extras</td><td>Seasonal pricing, dashboard analytics, reviews, filters, lightbox</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ============ 2. SCREENSHOTS ============ -->
+<h2>2. Screenshots of the main web pages</h2>
+<div class="grid2">
+  <figure>
+    <img src="report-shots/home-hero.png" alt="Home page hero">
+    <figcaption><b>Fig. 1 — Home.</b> Full-bleed hero over the west-facing infinity pool; live
+      statistics, featured rooms, experiences and reviews follow below.</figcaption>
+  </figure>
+  <figure>
+    <img src="report-shots/home-rooms.png" alt="Home page featured rooms">
+    <figcaption><b>Fig. 2 — Featured rooms &amp; experiences.</b> Cards are drawn from the
+      <code>rooms</code> table with ratings aggregated from <code>reviews</code>.</figcaption>
+  </figure>
+</div>
+
+<div class="grid2">
+  <figure>
+    <img src="report-shots/rooms.png" alt="Rooms page with filters">
+    <figcaption><b>Fig. 3 — Rooms &amp; rates.</b> Server-side filters for dates, guests, type,
+      facility, max price and sort order. With dates supplied, each card shows live availability and
+      the exact total for that stay.</figcaption>
+  </figure>
+  <figure>
+    <img src="report-shots/avail.png" alt="Availability search results">
+    <figcaption><b>Fig. 4 — Availability search.</b> Only rooms genuinely free for the requested
+      nights are returned, each priced night-by-night with any peak-season nights itemised.</figcaption>
+  </figure>
+</div>
+
+<div class="grid3">
+  <figure>
+    <img src="report-shots/booking.png" alt="Booking form">
+    <figcaption><b>Fig. 5 — Booking form.</b> Live price summary; the server recomputes the total on submit.</figcaption>
+  </figure>
+  <figure>
+    <img src="report-shots/mybookings.png" alt="My bookings">
+    <figcaption><b>Fig. 6 — My bookings.</b> Status badges, next-stay card, cancel while Pending.</figcaption>
+  </figure>
+  <figure>
+    <img src="report-shots/detail.png" alt="Room detail">
+    <figcaption><b>Fig. 7 — Room detail.</b> Facilities, reviews, upcoming reserved dates, sticky booking panel.</figcaption>
+  </figure>
+</div>
+
+<div class="grid3">
+  <figure>
+    <img src="report-shots/admin-dash.png" alt="Admin dashboard">
+    <figcaption><b>Fig. 8 — Dashboard.</b> Revenue, pending value, 6-month chart, 30-day occupancy.</figcaption>
+  </figure>
+  <figure>
+    <img src="report-shots/admin-bookings.png" alt="Admin bookings">
+    <figcaption><b>Fig. 9 — Bookings.</b> Status tabs, search, confirm/cancel with overlap re-check.</figcaption>
+  </figure>
+  <figure>
+    <img src="report-shots/admin-rooms.png" alt="Admin room management">
+    <figcaption><b>Fig. 10 — Room management.</b> Add/edit, deactivate, guarded delete.</figcaption>
+  </figure>
+</div>
+
+<div style="display:grid;grid-template-columns:26mm 26mm 1fr;gap:4mm;align-items:start;margin-top:2mm">
+  <div class="phones" style="grid-template-columns:26mm">
+    <img src="report-shots/m-home.png" alt="Mobile home">
+  </div>
+  <div class="phones" style="grid-template-columns:26mm">
+    <img src="report-shots/m-rooms.png" alt="Mobile rooms">
+  </div>
+  <figure style="align-self:center">
+    <figcaption style="font-size:6.4pt"><b>Fig. 11 — Responsive behaviour at 390 px.</b>
+      Single-column layout, full-screen drawer navigation and full-width booking fields. Every page was
+      verified at 1440, 820 and 390 px with no horizontal overflow and no console errors.
+      Breakpoints sit at 1100 / 960 / 720 / 520 px; sticky sidebars collapse to static stacks, and data
+      tables scroll horizontally rather than breaking the layout.</figcaption>
+  </figure>
+</div>
+
+<!-- ============ 3. ER DIAGRAM ============ -->
+<h2>3. Database ER diagram</h2>
+<div class="er">
+  <table>
+    <tr><th colspan="2">USERS</th><th colspan="2">ROOMS</th></tr>
+    <tr>
+      <td class="pk">user_id · PK</td><td>name, email (UNIQUE)</td>
+      <td class="pk">room_id · PK</td><td>room_name, room_type</td>
+    </tr>
+    <tr>
+      <td>contact_number</td><td>password (BCRYPT), role</td>
+      <td>description</td><td>price_per_night, max_guests</td>
+    </tr>
+    <tr>
+      <td>created_at</td><td>role ▸ guest / admin</td>
+      <td>room_status, image</td><td>facilities, created_at</td>
+    </tr>
+  </table>
+  <p class="join">▼ 1 : many &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ▼ 1 : many</p>
+  <table>
+    <tr><th colspan="4">BOOKINGS <span style="font-weight:400;letter-spacing:0;text-transform:none">— a guest, a room and a date range</span></th></tr>
+    <tr>
+      <td class="pk">booking_id · PK</td><td class="fk">user_id · FK → users</td>
+      <td class="fk">room_id · FK → rooms</td><td>booking_date</td>
+    </tr>
+    <tr>
+      <td>guest_name, guest_email</td><td>guest_phone</td><td>guests</td><td>nights</td>
+    </tr>
+    <tr>
+      <td>check_in</td><td>check_out</td><td>total_amount</td><td>booking_status ▸ Pending / Confirmed / Cancelled</td>
+    </tr>
+    <tr><td colspan="4">special_request</td></tr>
+  </table>
+  <p class="join">▼ 1 : many</p>
+  <table>
+    <tr><th colspan="2">REVIEWS</th><th colspan="2">VILLA_INFO</th></tr>
+    <tr>
+      <td class="pk">review_id · PK</td><td class="fk">user_id · FK, room_id · FK (nullable)</td>
+      <td class="pk">info_key · PK</td><td>info_value</td>
+    </tr>
+    <tr>
+      <td>rating (1–5), title</td><td>comment, status</td>
+      <td colspan="2">editable site content: name, address, phone, check-in times</td>
+    </tr>
+  </table>
+</div>
+<p class="small" style="margin-top:1.5mm">Foreign keys use <code>ON DELETE CASCADE</code> from
+users → bookings and <code>ON DELETE RESTRICT</code> from rooms → bookings, so a room with history
+can never be quietly deleted. <code>reviews.room_id</code> is nullable and set to NULL if a room is
+removed.</p>
+
+<h3>The overlap rule</h3>
+<p>A booking <em>B</em> blocks a requested stay <code>[in, out)</code> when
+<code>B.check_in &lt; :new_check_out AND B.check_out &gt; :new_check_in</code>, restricted to
+bookings whose status is Pending or Confirmed. Modelling a stay as a <b>half-open interval</b> is what
+allows one guest to check out on the morning another checks in — a back-to-back stay is not an overlap.
+The same helper is reused when an administrator confirms a booking, ignoring that booking's own row so
+it cannot collide with itself.</p>
+
+<!-- ============ 4. CORE FUNCTIONS ============ -->
+<h2>4. Explanation of core functions</h2>
+<table>
+  <tr><th style="width:23%">Function</th><th>Responsibility</th></tr>
+  <tr><td class="k">db()</td><td>Singleton PDO connection: exceptions on, prepared-statement emulation
+      off (so every query is a real prepared statement) and <code>SET NAMES utf8mb4</code> forced on the wire.</td></tr>
+  <tr><td class="k">quote_stay()</td><td>Prices a stay <b>night by night</b> rather than rate × nights.
+      This is what makes seasonal pricing correct: a trip straddling 20 December is charged the low rate
+      before and after the surcharge window, and the correct rate inside it.</td></tr>
+  <tr><td class="k">room_is_free()</td><td>Implements the overlap test above. Called before a booking is
+      saved and again when an administrator confirms; an optional argument ignores a given booking id so a
+      booking never counts as overlapping itself.</td></tr>
+  <tr><td class="k">csrf_token() / csrf_verify()</td><td>Per-session token embedded in every mutating form
+      and checked with a timing-safe comparison before any write.</td></tr>
+  <tr><td class="k">require_login() / require_admin()</td><td>Guard clauses on protected pages. A bounced
+      guest is remembered in <code>$_SESSION['intended']</code> and returned to the page they wanted after signing in.</td></tr>
+  <tr><td class="k">e()</td><td>Context-safe output escaping (<code>htmlspecialchars</code> with
+      <code>ENT_QUOTES</code>); every value echoed into HTML passes through it.</td></tr>
+</table>
+
+<div class="grid2" style="grid-template-columns:1fr 1fr">
+  <div>
+    <h3>Price flow — the browser's number is discarded</h3>
+    <p>JavaScript shows a live estimate as the guest picks dates. That estimate is a convenience, not an
+    input: on submit, <code>booking.php</code> ignores any client-supplied total and calls
+    <code>quote_stay()</code> again on the server, storing <em>that</em> figure. A user editing the DOM
+    changes what they see, and nothing else.</p>
+  </div>
+  <div>
+    <h3>Access control in practice</h3>
+    <p>A guest's cancel action is a single statement scoped to their own id — if the row count returns
+    zero, nothing changes and the user is told the booking could not be cancelled. Checking ownership
+    first and updating second is easy to get wrong; scoping the write is not.</p>
+    <div class="callout"><p><code>UPDATE bookings SET booking_status='Cancelled'<br>
+      WHERE booking_id = ? AND user_id = ? AND booking_status = 'Pending'</code></p></div>
+  </div>
+</div>
+
+<h2>4b. System architecture</h2>
+<div class="er" style="padding:3mm 4mm">
+  <table style="margin:0">
+    <tr>
+      <th style="width:20%">Layer</th><th style="width:44%">Files</th><th>Responsibility</th>
+    </tr>
+    <tr>
+      <td class="k">Presentation</td>
+      <td><code>index, rooms, room-detail, availability, booking, my-bookings, gallery, about, contact, login, register</code></td>
+      <td>Server-rendered pages; every output escaped through <code>e()</code>. Public chrome in <code>includes/header.php</code> + <code>footer.php</code>.</td>
+    </tr>
+    <tr>
+      <td class="k">Client behaviour</td>
+      <td><code>assets/js/main.js</code> · <code>style.css</code> · <code>admin.css</code></td>
+      <td>Progressive enhancement only: validation, date guards, live pricing, drawer, lightbox, reveal-on-scroll. Pages remain usable with JavaScript disabled except the live estimate.</td>
+    </tr>
+    <tr>
+      <td class="k">Application</td>
+      <td><code>config.php</code> · <code>includes/admin-*.php</code> · <code>admin/*</code></td>
+      <td>PDO singleton, session bootstrap, CSRF, guard clauses, pricing and overlap helpers; five admin controllers.</td>
+    </tr>
+    <tr>
+      <td class="k">Data</td>
+      <td><code>database/db_structure.sql</code></td>
+      <td>Five InnoDB tables, foreign keys, CHECK constraints, indexes on the columns the overlap query filters by.</td>
+    </tr>
+  </table>
+</div>
+<p class="small" style="margin-top:1.5mm">A request flows: <em>page → guard clause → prepared statement → escaped render</em>.
+Writes add two more steps: <em>CSRF verification</em> before the statement and <em>server-side recomputation</em>
+of anything the client claimed (price, nights, availability).</p>
+
+<!-- ============ 5. TESTING ============ -->
+<h2>5. Summary of system testing</h2>
+<table>
+  <tr><th style="width:3%">#</th><th style="width:45%">Test</th><th>Expected result</th><th style="width:6%">Pass</th></tr>
+  <tr><td>1</td><td>Register with an email that already exists</td><td>Friendly error, no row created</td><td>✓</td></tr>
+  <tr><td>2</td><td>Sign in with a wrong password</td><td>Generic message — no hint which field failed</td><td>✓</td></tr>
+  <tr><td>3</td><td>Book a free room for free dates</td><td>Saved with status Pending</td><td>✓</td></tr>
+  <tr><td>4</td><td>Second booking overlapping a Confirmed stay</td><td>Rejected: “just reserved for those dates”</td><td>✓</td></tr>
+  <tr><td>5</td><td>Back-to-back stay (check-out = another's check-in)</td><td>Allowed — not an overlap</td><td>✓</td></tr>
+  <tr><td>6</td><td>Check-out on or before check-in</td><td>Blocked in JavaScript <em>and</em> PHP</td><td>✓</td></tr>
+  <tr><td>7</td><td>Check-in date in the past</td><td>Rejected server-side</td><td>✓</td></tr>
+  <tr><td>8</td><td>Party larger than the room sleeps</td><td>Rejected, quoting the room's limit</td><td>✓</td></tr>
+  <tr><td>9</td><td>Submit a form with an invalid CSRF token</td><td>Rejected; “session expired”</td><td>✓</td></tr>
+  <tr><td>10</td><td>Signed-in guest requests <code>/admin/index.php</code></td><td>Redirected to login; no data leaked</td><td>✓</td></tr>
+  <tr><td>11</td><td>Guest posts another guest's booking id to cancel</td><td>Row count 0, nothing changes</td><td>✓</td></tr>
+  <tr><td>12</td><td>Tamper with <code>total_amount</code> in the request</td><td>Ignored; server recalculates</td><td>✓</td></tr>
+  <tr><td>13</td><td>Admin confirms a booking whose dates now overlap</td><td>Refused with an explanation</td><td>✓</td></tr>
+  <tr><td>14</td><td>Delete a room that has booking history</td><td>Refused; deactivation offered instead</td><td>✓</td></tr>
+  <tr><td>15</td><td>Stay of 28 Dec – 3 Jan</td><td>All six nights correctly flagged peak season</td><td>✓</td></tr>
+  <tr><td>16</td><td>Every page at 1440 / 820 / 390 px</td><td>No horizontal overflow, no console errors</td><td>✓</td></tr>
+  <tr><td>17</td><td>Accented characters and em dashes through the database</td><td>Stored and rendered as correct UTF-8</td><td>✓</td></tr>
+</table>
+<p class="small"><b>Bugs found and fixed during testing:</b> (a) the constant
+<code>CURRENCY_SYMBOL</code> collides with a PHP 8.4 built-in, silently replacing every price symbol
+with a number — renamed to <code>CURRENCY_SIGN</code>; (b) text imported under a mismatched character
+set arrived double-encoded, fixed by re-importing with <code>--default-character-set=utf8mb4</code> and
+forcing <code>SET NAMES</code> per connection; (c) header buttons were invisible once the header turned
+light on inner pages, fixed with scoped overrides for the solid-header state.</p>
+
+<!-- ============ 6. CHALLENGES ============ -->
+<h2>6. Challenges faced and lessons learnt</h2>
+<div class="grid2">
+  <div>
+    <h3 style="margin-top:0">Availability is harder than it looks</h3>
+    <p>The naive test — “does any booking for this room touch my dates?” — blocks back-to-back stays and
+    quietly loses a night's revenue every time. Modelling a stay as <code>[check_in, check_out)</code>
+    and comparing with two strict inequalities fixed it, and it is the comparison the index on
+    <code>(check_in, check_out)</code> can serve.</p>
+
+    <h3>Never trust the browser</h3>
+    <p>The first version posted its calculated total with the request — trivially editable in developer
+    tools. Recomputing on the server from the stored nightly rate made the client calculator purely
+    cosmetic, which is exactly what it should be.</p>
+  </div>
+  <div>
+    <h3 style="margin-top:0">Designing without a framework is slower but teaches more</h3>
+    <p>Bootstrap would have produced the layout in an afternoon. Writing the grid, breakpoints, drawer
+    and buttons by hand took longer, but every rule in the stylesheet has a reason, the pages weigh a
+    fraction of a framework build, and there is no specificity fight when a component must look different.</p>
+
+    <h3>Small environment details cost real time</h3>
+    <p>Two of the three testing bugs were not logic errors at all — a constant shadowed by a PHP 8.4
+    built-in, and text encoded through a connection whose character set did not match the database. Both
+    presented as “the code looks correct but the output is wrong”, the most expensive kind of bug to
+    chase. Check the bytes and the connection settings before suspecting the logic.</p>
+
+    <h3>Guard rails matter as much as features</h3>
+    <p>Giving an administrator a delete button is easy. Refusing the delete when a room has history and
+    offering deactivation instead is more useful — the same outcome from the user's side, with no broken
+    foreign keys and no hole in last quarter's revenue report.</p>
+  </div>
+</div>
+
+<div class="foot">
+  <strong>Villa Nila</strong> — Coastal Villa &amp; Room Booking System · Project report ·
+  Source: <code>villa-nila/</code> · Schema: <code>database/db_structure.sql</code> ·
+  Setup, features and full test notes: <code>README.md</code>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" role="img" aria-label="Illustrated map of the south coast of Sri Lanka showing Villa Nila at Mirissa, with Matara to the east, Weligama to the west and Galle further along the coast">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAF1EE"/>
+      <stop offset="45%" stop-color="#DCEAE6"/>
+      <stop offset="100%" stop-color="#BCD6D4"/>
+    </linearGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7F1E6"/>
+      <stop offset="100%" stop-color="#EADFC9"/>
+    </linearGradient>
+    <pattern id="waves" x="0" y="0" width="42" height="34" patternUnits="userSpaceOnUse">
+      <path d="M0 17 q10.5 -7 21 0 t21 0" fill="none" stroke="#A9C6C4" stroke-width="1" stroke-opacity=".45"/>
+    </pattern>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#D8CDBA" stroke-width=".6" stroke-opacity=".55"/>
+    </pattern>
+    <filter id="pinShadow" x="-60%" y="-60%" width="220%" height="220%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#14201C" flood-opacity=".22"/>
+    </filter>
+  </defs>
+
+  <!-- sea -->
+  <rect width="800" height="640" fill="url(#sea)"/>
+  <rect width="800" height="640" fill="url(#waves)"/>
+
+  <!-- coastline land mass (south coast of Sri Lanka, stylised) -->
+  <path d="M-20 0 H820 V250
+           C 780 268 742 246 706 262
+           C 672 277 648 258 612 274
+           C 578 289 556 272 520 288
+           C 486 303 462 286 428 302
+           C 396 317 372 300 338 314
+           C 306 327 282 312 250 326
+           C 220 339 198 324 168 338
+           C 138 351 116 338 86 350
+           C 56 362 28 352 -20 366 Z"
+        fill="url(#land)"/>
+  <!-- coast line accent -->
+  <path d="M-20 366 C 28 352 56 362 86 350 C 116 338 138 351 168 338
+           C 198 324 220 339 250 326 C 282 312 306 327 338 314
+           C 372 300 396 317 428 302 C 462 286 486 303 520 288
+           C 556 272 578 289 612 274 C 648 258 672 277 706 262
+           C 742 246 780 268 820 250"
+        fill="none" stroke="#C9B79A" stroke-width="1.6" stroke-opacity=".8"/>
+
+  <!-- faint inland grid -->
+  <g opacity=".5">
+    <path d="M120 40 H740 M120 120 H740 M120 200 H740" stroke="#D8CDBA" stroke-width=".7" stroke-dasharray="3 7"/>
+    <path d="M180 20 V270 M360 20 V300 M540 20 V276 M700 20 V258" stroke="#D8CDBA" stroke-width=".7" stroke-dasharray="3 7"/>
+  </g>
+
+  <!-- roads (A2 coastal road) -->
+  <path d="M-10 322 C 60 310 120 320 180 300 C 260 274 320 288 400 264
+           C 480 240 540 250 620 226 C 700 202 760 216 810 200"
+        fill="none" stroke="#E3D6C0" stroke-width="9" stroke-linecap="round"/>
+  <path d="M-10 322 C 60 310 120 320 180 300 C 260 274 320 288 400 264
+           C 480 240 540 250 620 226 C 700 202 760 216 810 200"
+        fill="none" stroke="#C9A227" stroke-width="2.2" stroke-linecap="round" stroke-opacity=".55" stroke-dasharray="10 8"/>
+
+  <!-- railway -->
+  <path d="M-10 352 C 66 340 128 350 190 330 C 268 304 330 318 410 294
+           C 486 270 552 280 630 256 C 704 232 764 246 810 230"
+        fill="none" stroke="#8FA39B" stroke-width="1.4" stroke-dasharray="2 6" stroke-opacity=".65"/>
+
+  <!-- headland / Mirissa point -->
+  <path d="M470 268 C 492 288 508 296 534 286 C 552 278 560 264 548 254 C 534 242 500 244 478 252 Z"
+        fill="#EDE3D1" stroke="#C9B79A" stroke-width="1"/>
+
+  <!-- palms -->
+  <g fill="none" stroke="#7C9472" stroke-width="1.5" stroke-linecap="round" opacity=".8">
+    <g transform="translate(392,258)"><path d="M0 0 v-16"/><path d="M0 -16 c-6 -4 -10 -3 -12 0 M0 -16 c6 -4 10 -3 12 0 M0 -16 c-4 -6 -3 -10 0 -12 M0 -16 c4 -6 3 -10 0 -12"/></g>
+    <g transform="translate(330,276)"><path d="M0 0 v-16"/><path d="M0 -16 c-6 -4 -10 -3 -12 0 M0 -16 c6 -4 10 -3 12 0 M0 -16 c-4 -6 -3 -10 0 -12 M0 -16 c4 -6 3 -10 0 -12"/></g>
+    <g transform="translate(600,224)"><path d="M0 0 v-16"/><path d="M0 -16 c-6 -4 -10 -3 -12 0 M0 -16 c6 -4 10 -3 12 0 M0 -16 c-4 -6 -3 -10 0 -12 M0 -16 c4 -6 3 -10 0 -12"/></g>
+    <g transform="translate(688,200)"><path d="M0 0 v-16"/><path d="M0 -16 c-6 -4 -10 -3 -12 0 M0 -16 c6 -4 10 -3 12 0 M0 -16 c-4 -6 -3 -10 0 -12 M0 -16 c4 -6 3 -10 0 -12"/></g>
+  </g>
+
+  <!-- whale marker -->
+  <g transform="translate(268,486)" opacity=".5">
+    <path d="M0 0 c14 -6 30 -6 42 2 c-6 2 -8 6 -4 10 c-10 4 -24 2 -32 -4 c-4 3 -8 3 -10 1 c3 -2 4 -5 4 -9 Z"
+          fill="#5C7F86" stroke="#43666D" stroke-width="1"/>
+    <path d="M14 4 q3 3 0 6" stroke="#EAF1EE" stroke-width="1.4" fill="none"/>
+  </g>
+  <text x="300" y="520" font-family="Manrope, sans-serif" font-size="9.5" fill="#6C8C92" text-anchor="middle" letter-spacing="1.8">WHALE WATCHING · NOV–APR</text>
+
+  <!-- labels -->
+  <g font-family="Fraunces, Georgia, serif" fill="#3C4A44">
+    <!-- Galle (off to the west / left) -->
+    <text x="42" y="205" font-size="20">Galle</text>
+    <text x="42" y="224" font-family="Manrope, sans-serif" font-size="10" fill="#8A9489" letter-spacing="1.8">FORT · 45 KM WEST</text>
+    <!-- Weligama -->
+    <text x="150" y="268" font-size="20">Weligama</text>
+    <text x="150" y="287" font-family="Manrope, sans-serif" font-size="10" fill="#8A9489" letter-spacing="1.8">8 KM WEST</text>
+    <!-- Matara (east / right) -->
+    <text x="742" y="300" font-size="20" text-anchor="end">Matara</text>
+    <text x="742" y="318" font-family="Manrope, sans-serif" font-size="10" fill="#8A9489" letter-spacing="1.8" text-anchor="end">CITY · 20 KM EAST</text>
+    <!-- ocean -->
+    <text x="596" y="452" font-family="Manrope, sans-serif" font-size="12" fill="#7E9A9C" letter-spacing="3.4" text-anchor="middle">INDIAN OCEAN</text>
+    <text x="596" y="470" font-family="Manrope, sans-serif" font-size="9" fill="#A8BDBD" letter-spacing="2" text-anchor="middle">SOUTHERN PROVINCE</text>
+  </g>
+
+  <!-- villa pin (the important bit) -->
+  <g transform="translate(468,292)" filter="url(#pinShadow)">
+    <circle r="30" fill="#B45B34" fill-opacity=".10"/>
+    <circle r="18" fill="#B45B34" fill-opacity=".20"/>
+    <path d="M0 -10 C -7.4 -4.7 -7.4 2.1 -3.7 5.8 C -1.6 8 1.6 8 3.7 5.8 C 7.4 2.1 7.4 -4.7 0 -10 Z"
+          fill="#B45B34"/>
+    <circle cy="-2.2" r="2.7" fill="#FBF7F0"/>
+  </g>
+  <g transform="translate(468,292)">
+    <path d="M-10 -24 L -70 -86" stroke="#B45B34" stroke-width="1.1" stroke-opacity=".5"/>
+    <circle cx="-10" cy="-24" r="2" fill="#B45B34"/>
+    <g transform="translate(-266,-146)">
+      <rect x="0" y="0" width="196" height="52" rx="7" fill="#FBF7F0" stroke="#E0D2BC" filter="url(#pinShadow)"/>
+      <rect x="0" y="0" width="4" height="52" rx="2" fill="#B45B34"/>
+      <text x="20" y="23" font-family="Fraunces, Georgia, serif" font-size="19" fill="#14201C">Villa Nila</text>
+      <text x="20" y="40" font-family="Manrope, sans-serif" font-size="9.5" letter-spacing="1.7" fill="#6E7A72">NILA POINT · MIRISSA</text>
+    </g>
+  </g>
+
+  <!-- compass -->
+  <g transform="translate(716,540)" opacity=".8">
+    <circle r="30" fill="none" stroke="#C9B79A" stroke-width="1"/>
+    <path d="M0 -20 L6 4 L0 0 L-6 4 Z" fill="#B45B34"/>
+    <path d="M0 -20 L-6 4 L0 0 Z" fill="#8E4A28"/>
+    <text y="-32" font-family="Manrope, sans-serif" font-size="9" fill="#6E7A72" text-anchor="middle" letter-spacing="1.4">N</text>
+  </g>
+
+  <!-- scale bar -->
+  <g transform="translate(56,540)">
+    <line x1="0" y1="0" x2="120" y2="0" stroke="#6E7A72" stroke-width="1.2"/>
+    <line x1="0" y1="-4" x2="0" y2="4" stroke="#6E7A72" stroke-width="1.2"/>
+    <line x1="120" y1="-4" x2="120" y2="4" stroke="#6E7A72" stroke-width="1.2"/>
+    <text x="60" y="16" font-family="Manrope, sans-serif" font-size="9" fill="#6E7A72" text-anchor="middle" letter-spacing="1.4">10 KM</text>
+  </g>
+
+  <!-- coordinates -->
+  <text x="56" y="596" font-family="Manrope, sans-serif" font-size="9" fill="#8A9489" letter-spacing="1.8">5°53′N 80°27′E · SOUTHERN PROVINCE</text>
+</svg>

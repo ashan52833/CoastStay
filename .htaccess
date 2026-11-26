@@ -1,0 +1,23 @@
+# Villa Nila — Apache configuration (XAMPP / WAMP)
+Options -Indexes
+DirectoryIndex index.php
+
+# Pretty errors instead of PHP notices in production
+php_flag display_errors Off
+
+# Cache static assets
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png  "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css   "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+</IfModule>
+
+# Block direct access to includes and database folders
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(includes|database)/ - [F,L]
+</IfModule>
