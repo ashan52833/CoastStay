@@ -4,6 +4,7 @@
  * Villa Nila · Coastal Villa & Room Booking System
  */
 declare(strict_types=1);
+ob_start();
 
 date_default_timezone_set('Asia/Colombo');
 
