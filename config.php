@@ -8,12 +8,14 @@ declare(strict_types=1);
 date_default_timezone_set('Asia/Colombo');
 
 /* ---------------------------------------------------------------
- |  EDIT THESE FOUR VALUES for your local XAMPP / WAMP setup
+ |  Database credentials (Reads from Vercel Env Vars, falls back to local XAMPP)
  | --------------------------------------------------------------- */
-const DB_HOST = '127.0.0.1';
-const DB_NAME = 'villa_nila';
-const DB_USER = 'root';
-const DB_PASS = '';
+
+define('DB_HOST', getenv('DB_HOST') ?: '127.0.0.1');
+define('DB_PORT', getenv('DB_PORT') ?: '3306');
+define('DB_NAME', getenv('DB_NAME') ?: 'villa_nila');
+define('DB_USER', getenv('DB_USER') ?: 'root');
+define('DB_PASS', getenv('DB_PASS') ?: '');
 
 const SITE_NAME      = 'Villa Nila';
 const CURRENCY       = 'LKR';
@@ -42,7 +44,7 @@ function db(): PDO
 {
     static $pdo = null;
     if ($pdo === null) {
-        $dsn = sprintf('mysql:host=%s;dbname=%s;charset=utf8mb4', DB_HOST, DB_NAME);
+        $dsn = sprintf('mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4', DB_HOST, DB_PORT, DB_NAME);
         $pdo = new PDO($dsn, DB_USER, DB_PASS, [
             PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,

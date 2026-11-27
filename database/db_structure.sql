@@ -5,9 +5,6 @@
 --  Import:  mysql -u root -p < database/db_structure.sql
 -- =====================================================================
 
-DROP DATABASE IF EXISTS villa_nila;
-CREATE DATABASE villa_nila CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE villa_nila;
 
 -- ---------------------------------------------------------------------
 -- 1. users  ── guests and administrators share one identity table
